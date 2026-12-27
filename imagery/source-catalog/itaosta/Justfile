@@ -1,0 +1,11 @@
+# Source preparation pipeline to be run from mapterhorn/imagery/pipelines folder
+[no-cd]
+default:
+    pixi run --script ../../pipelines/source_download.py itaosta
+    sed 's|.*/|source-store/itaosta/|' ../source-catalog/itaosta/file_list.txt | xargs ls > /dev/null # stops if a download is missing
+    pixi run --script ../../pipelines/source_unzip.py itaosta
+    pixi run --script ../../pipelines/source_set_nodata.py itaosta 0 --force # areas without imagery are 0 in all bands
+    pixi run --script source_to_cog.py itaosta
+    pixi run --script source_bounds.py itaosta
+    pixi run --script source_polygonize.py itaosta
+    pixi run --script source_create_tarball.py itaosta

@@ -48,7 +48,7 @@ def to_cog(filepath):
         filepath_in = filepath
         filepath_out = filepath.replace('.txt', '.tif')
     
-    run_command(f'GDAL_CACHEMAX=512 gdal_translate -of COG -b 1 -b 2 -b 3 -b mask -co BLOCKSIZE=512 -co OVERVIEWS=NONE -co SPARSE_OK=YES -co ADD_ALPHA=YES -co BIGTIFF=YES -co COMPRESS=WEBP -co QUALITY=90 "{filepath_in}" "{filepath_out}"')
+    run_command(f'GDAL_CACHEMAX=512 gdal_translate -of COG -a_nodata none -b 1 -b 2 -b 3 -b mask -co BLOCKSIZE=512 -co OVERVIEWS=NONE -co SPARSE_OK=YES -co ADD_ALPHA=YES -co BIGTIFF=YES -co COMPRESS=WEBP -co QUALITY=90 "{filepath_in}" "{filepath_out}"')
     run_command(f'rm "{filepath_in}"')
 
 def main(source):

@@ -1,0 +1,9 @@
+{
+    "name": "Ortofoto 2024",
+    "website": "https://geoportale.regione.vda.it/download/ortofoto/",
+    "license": "CC BY 4.0",
+    "producer": "Estratto dall'Ortofoto 2024 di proprietà della Regione autonoma Valle d'Aosta",
+    "producer_short": "SCT",
+    "resolution": 0.2,
+    "access_year": 2026
+}
